@@ -20,22 +20,24 @@ def count_cells(archive_path):
         with archive.open("hsls_16_student_v1_0.csv") as raw:
             rows = csv.reader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline=""))
             header = next(rows)
-            sector_col, math_col, sport_col = [
-                header.index(column) for column in ("X2CONTROL", "S2MCOMPETE", "S2SPORTS")
+            sector_col, math_col, summer_col, sport_col = [
+                header.index(column)
+                for column in ("X2CONTROL", "S2MCOMPETE", "S2MSUMMERPRG", "S2SPORTS")
             ]
             records_read = 0
             for records_read, row in enumerate(islice(rows, REFERENCE_LIMIT), start=1):
                 sector = row[sector_col].strip()
                 math = row[math_col].strip()
+                summer = row[summer_col].strip()
                 sports = row[sport_col].strip()
-                if sector in sectors and math in {"0", "1"} and sports in {"0", "1"}:
-                    counts[sectors[sector], math == "1", sports == "1"] += 1
+                if sector in sectors and all(value in {"0", "1"} for value in (math, summer, sports)):
+                    counts[sectors[sector], math == "1", summer == "1", sports == "1"] += 1
             if records_read != REFERENCE_LIMIT:
                 raise ValueError(f"Expected {REFERENCE_LIMIT} source rows, got {records_read}")
 
     return [
-        {"sector": sector, "math": math, "sports": sports, "count": count}
-        for (sector, math, sports), count in sorted(counts.items())
+        {"sector": sector, "math": math, "summer": summer, "sports": sports, "count": count}
+        for (sector, math, summer, sports), count in sorted(counts.items())
     ]
 
 

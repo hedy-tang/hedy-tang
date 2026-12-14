@@ -1,0 +1,57 @@
+// Figures are local to their declared cohort. Only rows with a linked common
+// population enter the same model. Null means there is no defensible value here.
+const source = (title, url, population, year, measure = null, note = "", scope = {}) => ({
+  title, url, population, year, measure, note, ...scope,
+});
+
+export const evidence = {
+  hsls: source("NCES HSLS:09 public-use survey", "https://catalog.data.gov/dataset/high-school-longitudinal-study-of-2009", "2012 follow-up to the U.S. fall-2009 ninth-grade cohort", 2012,
+    { kind: "complete-case cross-tab", method: "First 5,000 student rows in released file order; complete cases only; unweighted" },
+    "Linked within the survey only. Math summer programs are a broad comparison for AwesomeMath, and organized sports are a broad comparison for trapshooting.",
+    { age: "2009 ninth graders; mostly eleventh graders at follow-up", geography: "United States", linked: "hsls-2012", uncertainty: "Historical, file-order, complete-case sample; no population sampling inference" }),
+  aime: source("MAA 2024 impact report", "https://maa.org/wp-content/uploads/2025/08/Final-MAA-Impact-Report-2024.pdf#page=21", "AMC participants across competitions, grades, and participating countries", 2024,
+    { kind: "reported program scale", lowerBound: 300000, denominator: null },
+    "Broad AMC participation context. This provides no longitudinal denominator for qualifying for AIME three times.",
+    { age: "K–12", geography: "United States and international" }),
+  champion: source("USA Shooting 2026 Junior Olympic champions", "https://affiliate.usashooting.org/tomorrow-starts-here-usa-shooting-2026-junior-olympic-champions/", "Women’s U18 trap entries with results in the 2026 National Junior Olympics", 2026,
+    { kind: "recorded award", numerator: 1, denominator: 14, method: "One category winner announced by USA Shooting; counted the 14 W18 rows with results in the organizer’s Women’s qualification sheet" },
+    "The event records bound documented matches on the exact title. The portfolio supplies its own credential; other portfolio attributes are unavailable for entrants.",
+    { age: "Women’s U18", geography: "U.S. national event", linked: "usa-shooting-trap-2026", uncertainty: "Official category results only", roster: "https://docs.google.com/spreadsheets/d/1Wbn-pMtJXG_IY0vfMGd1okxBauYZJcze/edit" }),
+  ieee: source("IEEE BigData 2026 High School Symposium", "https://bigdataieee.org/BigData2026/high-school-symposium/", "High school symposium submissions and authors", 2026, null,
+    "The organizers describe eligibility and review. A linked author roster and submission denominator were unavailable. Symposium acceptance is recorded as acceptance."),
+  uw: source("UW Tacoma Center for Data Science", "https://www.tacoma.uw.edu/set/center-for-data-science", "University research center", null, null,
+    "Institutional context only. No comparable count for the culture-classification project, mentorship, methods, or publications."),
+  nontrivial: source("Non-Trivial admissions FAQ", "https://www.non-trivial.org/faqs?record_id=rectZoFqVlCEoVUOI", "Non-Trivial program places planned for 2027", 2027,
+    { kind: "planned seats", numerator: 200, denominator: null, method: "Organizer’s approximate planned Research Fellow places" },
+    "The applicant-wide acceptance rate shown under Programs comes from the portfolio owner. The organizer’s FAQ reports planned seats for a separate year. The rate for advancement from Foundations to Fellow is unavailable."),
+  ccir: source("CCIR Student Research Symposium", "https://cambridge-research.org/ccir-student-research-symposium/", "CCIR symposium submissions", 2026, null,
+    "The organizer describes selection, but supplies no linked submission count for instance-level quantum research."),
+  climate: source("Climate Leaders Fellowship project portfolios", "https://rusticpathways.com/young-climate-leaders-fellowship", "Fellowship cohorts and award listings", null, null,
+    "The program lists cohort projects and recognition. The denominator for this finalist award and a joint count with other credentials are unavailable."),
+  iquhack: source("Brown Engineering report on MIT iQuHACK", "https://engineering.brown.edu/news/2026-02-19/2026-mit-iquhack", "In-person and online hackathon participants, all challenges", 2026,
+    { kind: "reported event scale", lowerBound: 1400, denominator: null },
+    "Event-wide context. It provides no high-school or BlueQubit track denominator."),
+  kwk: source("Kode With Klossy impact", "https://www.kodewithklossy.com/impact", "Community served across the organization’s first ten years", null,
+    { kind: "reported program scale", numerator: 13000, denominator: null },
+    "Organization-wide cumulative context. It does not measure the summer AI program or financial-literacy project."),
+  pact: source("PACT program overview", "https://algorithmicthinking.org/overview", "Program groups", null, null, "The program describes its curriculum and groups without a comparable enrollment or selection rate."),
+  awesomemath: source("AwesomeMath summer program", "https://www.awesomemath.org/summer-program/overview/program-information/", "International summer program, ages 12–18", null, null, "Program-specific enrollment and repeat participation are unavailable. The NCES comparison measures any math summer program."),
+  quest: source("Quantum Quest", "https://www.quantum-quest.org/", "Certificates for one organizer’s Quantum Quest course", 2025,
+    { kind: "reported program scale", lowerBound: 50, denominator: null },
+    "The title is shared by other courses. This count is course context and is not used to attribute a particular cohort to the portfolio."),
+  stanford: source("Stanford High School Quantum Computing Course", "https://qc.stanford.edu/initiatives/high-school-course/", "High school course", null, null, "Course context without a usable participant denominator."),
+  quickstart: source("Chicago Quantum Exchange Quantum Quickstart", "https://chicagoquantum.org/education-and-training/quantum-quickstart", "Quantum science program listed by Chicago Quantum Exchange", null, null, "Program context without a comparable count."),
+  bounds: source("Fréchet bounds for two events", "https://causality.cs.ucla.edu/blog/index.php/category/identification/", "Any two events measured on the same population", null, null, "With only their two marginal prevalences, the overlap is bounded by max(0, a + b − N) and min(a, b)."),
+  dp: source("NIST guidelines for differential privacy", "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-226.pdf", "Formal privacy guidance", 2025, null, "The separate synthetic-data example illustrates a different privacy model."),
+};
+
+export const coverage = [
+  { levels: ["School and competition background", "School and competition background", "Academic and extracurricular activities"], sources: ["hsls", "aime", "awesomemath"], comparison: "Historical joint counts cover public/private school sector and broad activities. School name, graduation year, three AIME qualifications, team placement, leadership, and any test scores are unquantified." },
+  { levels: ["National Junior Olympic trapshooting", "Competitive athletics", "Athletics"], sources: ["champion", "hsls"], comparison: "Official results bound the exact title in one event. The athlete is not linked to math, research, or education records. Outside-school sports is a broad survey field, separate from the exact discipline." },
+  { levels: ["Clinical NLP and IEEE acceptance", "Clinical machine learning", "Computing research"], sources: ["uw", "ieee"], comparison: "Project, institution, algorithms, and conference acceptance are unquantified. Paper acceptance and publication are different events." },
+  { levels: ["Healthcare AI privacy and Non-Trivial advancement", "Language-model privacy and research training", "Privacy research"], sources: ["nontrivial"], comparison: "The paper topic and advancement are separate facts. Model choices, privacy methods, and program advancement have no joined denominator." },
+  { levels: ["Quantum instance complexity and quantum programs", "Quantum computing research and study", "Computational theory"], sources: ["ccir", "quest", "stanford", "quickstart", "iquhack"], comparison: "Program and event data are contextual. Research methods, symposium acceptance, program combinations, and challenge-specific participation are unquantified." },
+  { levels: ["Climate research, lead pollution and the Finalist Award", "Environmental research and recognition", "Environmental work"], sources: ["climate"], comparison: "Wildfire smoke, lead contamination, advocacy, and the award have no measured population overlap." },
+  { levels: ["Aeromood and independent projects", "Independent projects and data analysis", "Independent work"], sources: [], comparison: "Sentiment analysis, AI literacy demonstrations, and performance analytics have no joint reference count." },
+  { levels: ["Languages, tools, mathematics, PACT and Kode With Klossy", "Technical methods and academic programs", "Technical background"], sources: ["pact", "kwk"], comparison: "Competency, program combinations, tools, and experience level are unquantified. Program counts do not measure proficiency." },
+];

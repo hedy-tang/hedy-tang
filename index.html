@@ -66,7 +66,7 @@
       <div class="intro-copy">
         <p class="role" data-k-copy="role">Student researcher</p>
         <h1 id="name" data-k-copy="name">Hedy Tang</h1>
-        <p class="intro-text" data-k-copy="intro">I use machine learning to study clinical records and explore privacy in healthcare. I’m drawn to the mathematics of classical and quantum computing.</p>
+        <p class="intro-text" data-k-copy="intro">I’m interested in mathematics and theoretical computer science. My current projects use clinical and environmental data to ask what representations preserve, what models can learn, and what information makes a person identifiable.</p>
         <div class="intro-actions">
           <a class="button button-primary" href="#research">
             Explore research <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg>
@@ -77,7 +77,7 @@
         </div>
         <aside class="conference" aria-labelledby="conference-title">
           <p class="conference-status">Accepted author</p>
-          <h2 id="conference-title">IEEE BigData 2026<br> High School Symposium</h2>
+          <h2 id="conference-title" data-k-copy="conferenceTitle">IEEE BigData 2026 High School Symposium</h2>
           <a class="conference-link" href="#sepsis">
             <span data-k-copy="conferenceLink">View the sepsis project</span> <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg>
           </a>
@@ -86,10 +86,10 @@
 
       <section class="anonymity" id="k-anonymity" aria-labelledby="anonymity-title">
         <div class="anonymity-heading">
-          <h2 id="anonymity-title">k-Anonymity</h2>
-          <span class="data-label">NCES survey · 2012</span>
+          <h2 id="anonymity-title">What makes a profile distinctive?</h2>
+          <span class="data-label">k-Anonymity &amp; evidence</span>
         </div>
-        <p class="anonymity-intro">Generalization replaces specific details with broader categories. In k-anonymity, records share selected identifying attributes with others in a group.</p>
+        <p class="anonymity-intro">Broaden the descriptions across my portfolio and see how the matching group changes for selected attributes in real survey records.</p>
 
         <div id="anonymity-controls" hidden>
           <div class="anonymity-control">
@@ -99,14 +99,15 @@
           </div>
 
           <figure class="anonymity-figure" aria-labelledby="group-caption">
-            <figcaption id="group-caption"><span>Reference groups by size</span><span class="group-key">My group</span></figcaption>
+            <figcaption id="group-caption"><span>Survey groups by size</span><span class="group-key">Matching group</span></figcaption>
             <svg id="reference-groups" viewBox="0 0 400 48" aria-hidden="true"></svg>
           </figure>
 
           <dl class="anonymity-readouts">
-            <div><dt>Profiles matching mine</dt><dd id="profile-size"></dd></div>
-            <div><dt>Dataset-wide <var>k</var></dt><dd id="dataset-k"></dd></div>
+            <div><dt>Observed survey matches</dt><dd id="profile-size"></dd></div>
+            <div><dt>Joint information in sample</dt><dd id="joint-information"></dd></div>
           </dl>
+          <p class="whole-portfolio" id="whole-portfolio"></p>
           <div class="anonymity-summary">
             <p id="match-description"></p>
             <button class="restore-detail" type="button" data-restore-detail>Restore full detail</button>
@@ -119,18 +120,108 @@
           <summary>What the counts mean</summary>
           <div class="disclosure-body">
             <div class="anonymity-explanation">
-              <p id="reference-description" hidden></p>
-              <p>At full detail, the table compares school sector, math competition participation, and organized sports outside school. The next level omits school sector. The broadest level groups anyone who did at least one of the two activities.</p>
-              <dl id="profile-values" class="profile-values" hidden>
-                <div><dt>School sector</dt><dd data-profile-field="sector"></dd></div>
-                <div><dt>Math competition</dt><dd data-profile-field="math"></dd></div>
-                <div><dt>Organized sports outside school</dt><dd data-profile-field="sports"></dd></div>
-                <div><dt>Either activity</dt><dd data-profile-field="participation"></dd></div>
-              </dl>
-              <p id="survey-overlap" hidden></p>
-              <p>My matching group includes my portfolio record. Dataset-wide <var>k</var> is the size of the smallest group. The percentages describe this fixed, unweighted sample of historical survey records.</p>
-              <p>The counts cover only these survey fields. My exact school, research, awards, name, and contact details are outside the calculation. Generalized views change what you see, while the full public portfolio stays available.</p>
-              <p><a href="https://catalog.data.gov/dataset/high-school-longitudinal-study-of-2009">NCES public-use data</a> · <a href="https://dataprivacylab.org/dataprivacy/projects/kanonymity/kanonymity2.html">About k-anonymity</a></p>
+              <p id="reference-description"></p>
+              <p id="dataset-k"></p>
+              <table class="conditional-table">
+                <caption>Information added by each survey condition</caption>
+                <thead><tr><th scope="col">Condition</th><th scope="col">Matches</th><th scope="col">Added bits</th></tr></thead>
+                <tbody id="conditional-results"></tbody>
+              </table>
+              <p id="strongest-condition"></p>
+              <p>Added bits use −log₂ of the share remaining after each condition. The combined total uses the observed joint share. The order affects individual contributions, but their sum equals the joint information.</p>
+              <label for="dependence-choice" class="dependence-label">Compare dependence assumptions</label>
+              <select id="dependence-choice">
+                <option value="math-sports">Math competition and organized sports</option>
+                <option value="sports-summer">Combined activities and math summer program</option>
+              </select>
+              <p id="dependence-result" role="status"></p>
+              <p id="award-bound" hidden></p>
+              <p>The survey and event records describe different populations. Portfolio details remain in the public site source. No external population is estimated from the historical file-order sample.</p>
+              <p><a href="https://catalog.data.gov/dataset/high-school-longitudinal-study-of-2009">NCES survey source</a> · <a href="https://dataprivacylab.org/dataprivacy/projects/kanonymity/kanonymity2.html">Sweeney on k-anonymity</a> · <a href="https://causality.cs.ucla.edu/blog/index.php/category/identification/">Bounds from marginal data</a></p>
+            </div>
+          </div>
+        </details>
+        <details class="anonymity-details">
+          <summary>Evidence across my portfolio</summary>
+          <div class="disclosure-body">
+            <div class="anonymity-explanation">
+              <p>Survey counts cover the fields shown in the first panel. The other parts of my portfolio have no verified joint prevalence. Event and applicant figures describe their own groups.</p>
+              <ul class="evidence-list">
+                <!-- portfolio:evidence -->
+                <li>
+                    <strong data-k-copy="evidence-0">School and competition background</strong>
+                    <p data-full-detail>Historical joint counts cover public/private school sector and broad activities. School name, graduation year, three AIME qualifications, team placement, leadership, and any test scores are unquantified.</p>
+                    <ul class="evidence-sources" data-full-detail><li><a href="https://catalog.data.gov/dataset/high-school-longitudinal-study-of-2009">NCES HSLS:09 public-use survey</a>
+                        <span>Linked survey observations · 2012 follow-up to the U.S. fall-2009 ninth-grade cohort · 2012</span>
+                        <span>Linked within the survey only. Math summer programs are a broad comparison for AwesomeMath, and organized sports are a broad comparison for trapshooting.</span></li><li><a href="https://maa.org/wp-content/uploads/2025/08/Final-MAA-Impact-Report-2024.pdf#page=21">MAA 2024 impact report</a>
+                        <span>300,000+ · reported program scale · AMC participants across competitions, grades, and participating countries · 2024</span>
+                        <span>Broad AMC participation context. This provides no longitudinal denominator for qualifying for AIME three times.</span></li><li><a href="https://www.awesomemath.org/summer-program/overview/program-information/">AwesomeMath summer program</a>
+                        <span>Joint prevalence unavailable · International summer program, ages 12–18</span>
+                        <span>Program-specific enrollment and repeat participation are unavailable. The NCES comparison measures any math summer program.</span></li></ul>
+                  </li>
+                <li>
+                    <strong data-k-copy="evidence-1">National Junior Olympic trapshooting</strong>
+                    <p data-full-detail>Official results bound the exact title in one event. The athlete is not linked to math, research, or education records. Outside-school sports is a broad survey field, separate from the exact discipline.</p>
+                    <ul class="evidence-sources" data-full-detail><li><a href="https://affiliate.usashooting.org/tomorrow-starts-here-usa-shooting-2026-junior-olympic-champions/">USA Shooting 2026 Junior Olympic champions</a> · <a href="https://docs.google.com/spreadsheets/d/1Wbn-pMtJXG_IY0vfMGd1okxBauYZJcze/edit">Organizer’s results sheet</a>
+                        <span>1 of 14 in this event category · Women’s U18 trap entries with results in the 2026 National Junior Olympics · 2026</span>
+                        <span>The event records bound documented matches on the exact title. The portfolio supplies its own credential; other portfolio attributes are unavailable for entrants.</span></li><li><a href="https://catalog.data.gov/dataset/high-school-longitudinal-study-of-2009">NCES HSLS:09 public-use survey</a>
+                        <span>Linked survey observations · 2012 follow-up to the U.S. fall-2009 ninth-grade cohort · 2012</span>
+                        <span>Linked within the survey only. Math summer programs are a broad comparison for AwesomeMath, and organized sports are a broad comparison for trapshooting.</span></li></ul>
+                  </li>
+                <li>
+                    <strong data-k-copy="evidence-2">Clinical NLP and IEEE acceptance</strong>
+                    <p data-full-detail>Project, institution, algorithms, and conference acceptance are unquantified. Paper acceptance and publication are different events.</p>
+                    <ul class="evidence-sources" data-full-detail><li><a href="https://www.tacoma.uw.edu/set/center-for-data-science">UW Tacoma Center for Data Science</a>
+                        <span>Joint prevalence unavailable · University research center</span>
+                        <span>Institutional context only. No comparable count for the culture-classification project, mentorship, methods, or publications.</span></li><li><a href="https://bigdataieee.org/BigData2026/high-school-symposium/">IEEE BigData 2026 High School Symposium</a>
+                        <span>Joint prevalence unavailable · High school symposium submissions and authors · 2026</span>
+                        <span>The organizers describe eligibility and review. A linked author roster and submission denominator were unavailable. Symposium acceptance is recorded as acceptance.</span></li></ul>
+                  </li>
+                <li>
+                    <strong data-k-copy="evidence-3">Healthcare AI privacy and Non-Trivial advancement</strong>
+                    <p data-full-detail>The paper topic and advancement are separate facts. Model choices, privacy methods, and program advancement have no joined denominator.</p>
+                    <ul class="evidence-sources" data-full-detail><li><a href="https://www.non-trivial.org/faqs?record_id=rectZoFqVlCEoVUOI">Non-Trivial admissions FAQ</a>
+                        <span>About 200 · planned seats · Non-Trivial program places planned for 2027 · 2027</span>
+                        <span>The applicant-wide acceptance rate shown under Programs comes from the portfolio owner. The organizer’s FAQ reports planned seats for a separate year. The rate for advancement from Foundations to Fellow is unavailable.</span></li></ul>
+                  </li>
+                <li>
+                    <strong data-k-copy="evidence-4">Quantum instance complexity and quantum programs</strong>
+                    <p data-full-detail>Program and event data are contextual. Research methods, symposium acceptance, program combinations, and challenge-specific participation are unquantified.</p>
+                    <ul class="evidence-sources" data-full-detail><li><a href="https://cambridge-research.org/ccir-student-research-symposium/">CCIR Student Research Symposium</a>
+                        <span>Joint prevalence unavailable · CCIR symposium submissions · 2026</span>
+                        <span>The organizer describes selection, but supplies no linked submission count for instance-level quantum research.</span></li><li><a href="https://www.quantum-quest.org/">Quantum Quest</a>
+                        <span>50+ · reported program scale · Certificates for one organizer’s Quantum Quest course · 2025</span>
+                        <span>The title is shared by other courses. This count is course context and is not used to attribute a particular cohort to the portfolio.</span></li><li><a href="https://qc.stanford.edu/initiatives/high-school-course/">Stanford High School Quantum Computing Course</a>
+                        <span>Joint prevalence unavailable · High school course</span>
+                        <span>Course context without a usable participant denominator.</span></li><li><a href="https://chicagoquantum.org/education-and-training/quantum-quickstart">Chicago Quantum Exchange Quantum Quickstart</a>
+                        <span>Joint prevalence unavailable · Quantum science program listed by Chicago Quantum Exchange</span>
+                        <span>Program context without a comparable count.</span></li><li><a href="https://engineering.brown.edu/news/2026-02-19/2026-mit-iquhack">Brown Engineering report on MIT iQuHACK</a>
+                        <span>1,400+ · reported event scale · In-person and online hackathon participants, all challenges · 2026</span>
+                        <span>Event-wide context. It provides no high-school or BlueQubit track denominator.</span></li></ul>
+                  </li>
+                <li>
+                    <strong data-k-copy="evidence-5">Climate research, lead pollution and the Finalist Award</strong>
+                    <p data-full-detail>Wildfire smoke, lead contamination, advocacy, and the award have no measured population overlap.</p>
+                    <ul class="evidence-sources" data-full-detail><li><a href="https://rusticpathways.com/young-climate-leaders-fellowship">Climate Leaders Fellowship project portfolios</a>
+                        <span>Joint prevalence unavailable · Fellowship cohorts and award listings</span>
+                        <span>The program lists cohort projects and recognition. The denominator for this finalist award and a joint count with other credentials are unavailable.</span></li></ul>
+                  </li>
+                <li>
+                    <strong data-k-copy="evidence-6">Aeromood and independent projects</strong>
+                    <p data-full-detail>Sentiment analysis, AI literacy demonstrations, and performance analytics have no joint reference count.</p>
+
+                  </li>
+                <li>
+                    <strong data-k-copy="evidence-7">Languages, tools, mathematics, PACT and Kode With Klossy</strong>
+                    <p data-full-detail>Competency, program combinations, tools, and experience level are unquantified. Program counts do not measure proficiency.</p>
+                    <ul class="evidence-sources" data-full-detail><li><a href="https://algorithmicthinking.org/overview">PACT program overview</a>
+                        <span>Joint prevalence unavailable · Program groups</span>
+                        <span>The program describes its curriculum and groups without a comparable enrollment or selection rate.</span></li><li><a href="https://www.kodewithklossy.com/impact">Kode With Klossy impact</a>
+                        <span>About 13,000 · reported program scale · Community served across the organization’s first ten years</span>
+                        <span>Organization-wide cumulative context. It does not measure the summer AI program or financial-literacy project.</span></li></ul>
+                  </li>
+                <!-- /portfolio:evidence -->
+              </ul>
             </div>
           </div>
         </details>
@@ -139,11 +230,13 @@
       <div class="interests">
         <h2>Research interests</h2>
         <ul>
-          <li>Mathematics</li>
-          <li>Theoretical computer science</li>
-          <li>Cybersecurity</li>
-          <li>Quantum computing</li>
-          <li>Machine learning</li>
+          <!-- portfolio:interests -->
+          <li data-k-copy="interest-0">Mathematics</li>
+          <li data-k-copy="interest-1">Theoretical computer science</li>
+          <li data-k-copy="interest-2">Cybersecurity and information privacy</li>
+          <li data-k-copy="interest-3">Quantum computing</li>
+          <li data-k-copy="interest-4">Machine learning</li>
+          <!-- /portfolio:interests -->
         </ul>
       </div>
     </section>
@@ -153,48 +246,48 @@
         <div class="section-heading">
           <h2 id="research-title">Research</h2>
         </div>
+        <div class="research-filters" role="search" aria-label="Research projects" hidden>
+          <!-- portfolio:filters -->
+          <label>Search research <input type="search" id="research-query" placeholder="Search topics or methods"></label>
+              <label>Theme <select id="research-theme"><option value="">All themes</option>
+                <option value="representation">Information representation</option><option value="complexity">Computational complexity</option><option value="privacy">Information privacy</option><option value="generalization">Model generalization</option><option value="uncertainty">Measurement and uncertainty</option>
+              </select></label>
+              <button class="button button-secondary" id="clear-research" type="button">Clear</button>
+              <p class="visually-hidden" id="research-results" role="status"></p>
+          <!-- /portfolio:filters -->
+        </div>
+        <p class="research-empty" hidden>No research projects match this search at the current detail level.</p>
 
-        <article class="featured" id="sepsis" aria-labelledby="sepsis-title">
-          <div class="featured-copy">
-            <p class="project-label">Featured project</p>
-            <h3 id="sepsis-title" data-k-copy="projectTitle">Identifying sepsis in clinical records</h3>
-            <div class="featured-meta">
-              <p data-k-copy="institution">University of Washington Tacoma · Center for Data Science</p>
-              <p class="featured-facts">
-                <span id="featured-mentor">Mentor <strong>Prof. Juhua Hu</strong></span>
-                <span id="featured-date">Started <strong id="featured-start">Winter 2025</strong></span>
-              </p>
+        <!-- portfolio:featured -->
+        <article class="featured" id="sepsis" data-research-card aria-labelledby="sepsis-title">
+            <div class="featured-copy">
+              <p class="project-label">Featured project</p>
+              <h3 data-k-copy="sepsis-title" id="sepsis-title">Identifying sepsis in clinical records</h3>
+              <div class="featured-meta"><div class="project-meta">
+            <strong data-k-copy="sepsis-role">Clinical machine learning research</strong>
+            <span data-k-copy="sepsis-institution">University of Washington Tacoma · Center for Data Science</span>
+            <span data-k-copy="sepsis-mentor">Professor Juhua Hu</span>
+            <span data-k-copy="sepsis-date">Started Winter 2025</span>
+          </div></div>
+              <p data-k-copy="sepsis-summary">I study how microbiology culture records qualify under operational definitions of sepsis and how those definitions change event labels. I compare ways to represent fragmented clinical text and separately study physiological trajectories before deterioration.</p>
+              <p class="research-outcome"><strong data-k-copy="sepsis-status">Accepted author · IEEE BigData 2026 High School Symposium</strong> </p>
+              <details class="project-details"><summary>Research questions and methods</summary><div class="disclosure-body"><div class="details-copy research-questions"><section><h4>My contribution</h4><p data-k-copy="sepsis-contribution">I developed reproducible classification pipelines and compared representations and classifiers for culture records. I also investigated physiological trends leading up to qualifying events.</p></section><section><h4 data-k-copy="sepsis-q0-title">What counts as a qualifying sepsis event?</h4><p data-k-copy="sepsis-q0-description">Compare operational definitions and their effects on patient identification, event labels and cohort construction. Align microbiology culture timing, antibiotic administration, and changes in Sequential Organ Failure Assessment (SOFA) scores.</p></section><section><h4 data-k-copy="sepsis-q1-title">When does a simpler text model work better?</h4><p data-k-copy="sepsis-q1-description">Represent abbreviated, heterogeneous culture text with TF-IDF n-grams or BioClinicalBERT embeddings. Test deterministic semantic enrichment and study how feature dimensionality, n-gram length, and class imbalance affect classification.</p></section><section><h4 data-k-copy="sepsis-q2-title">How do I evaluate a rare-event classifier?</h4><p data-k-copy="sepsis-q2-description">Compare logistic regression, stochastic gradient descent classifiers, and XGBoost. Use oversampling only on training data, cross-validation, and a held-out test split to guard against data leakage.</p></section><section><h4 data-k-copy="sepsis-q3-title">Which measurements change before deterioration?</h4><p data-k-copy="sepsis-q3-description">Examine heart rate, shock index, temperature, respiratory rate, and blood pressure. Use LOESS and bootstrap intervals to compare day and night trajectories. Explore rolling variance and lag-1 autocorrelation while accounting for irregular sampling and temporal dependence.</p></section><p class="portfolio-links">Related research <a data-k-copy="sepsis-related-privacy-work" href="#privacy-work">Privacy in healthcare language models</a> · <a data-k-copy="sepsis-related-wildfire" href="#wildfire">Wildfire smoke and air-quality trends</a> · <a data-k-copy="sepsis-related-quantum" href="#quantum">Quantum computational complexity by input</a></p><p class="portfolio-links" data-full-detail>Context <a href="https://bigdataieee.org/BigData2026/high-school-symposium/">IEEE BigData 2026 High School Symposium</a> · <a href="https://www.tacoma.uw.edu/set/center-for-data-science">UW Tacoma Center for Data Science</a></p></div></div></details>
             </div>
-            <p data-k-copy="question">Which clues in a clinical record help identify sepsis? A classifier learns from examples labeled as sepsis or non-sepsis, so how we define those labels shapes what the model is asked to recognize.</p>
-            <p data-k-copy="contribution">I analyze clinical data and compare criteria for labeling cases. I also evaluate ways to turn microbiology records into inputs for machine-learning classifiers. The aim is to understand how information already in those records can better support sepsis identification.</p>
-            <details class="project-details">
-              <summary><span data-k-copy="methodsTopic">How I represent the records</span></summary>
-              <div class="disclosure-body">
-                <div class="details-copy">
-                  <p data-k-copy="methods">I’ve explored TF-IDF, which gives more weight to terms that are common in a record but less common across records, and BioClinicalBERT embeddings, which encode text using a model adapted to clinical language. I evaluate both approaches as inputs to machine-learning classifiers.</p>
-                </div>
-              </div>
-            </details>
-          </div>
-
-          <figure class="method-figure" aria-labelledby="figure-title">
-            <figcaption id="figure-title">From records to classification</figcaption>
-            <ol class="method-steps">
-              <li>
+            <figure class="method-figure" aria-labelledby="figure-title">
+              <figcaption id="figure-title">From records to evaluation</figcaption>
+              <ol class="method-steps"><li>
                 <span class="method-icon"><svg class="icon" aria-hidden="true"><use href="#icon-records"/></svg></span>
-                <div><strong data-k-copy="methodInput">Clinical data</strong><span data-k-copy="methodData">Microbiology records</span></div>
-              </li>
-              <li>
+                <div><strong data-k-copy="sepsis-figure-label-0">Clinical records</strong><span data-k-copy="sepsis-figure-detail-0">Microbiology culture text and longitudinal physiological measurements</span></div>
+              </li><li>
                 <span class="method-icon"><svg class="icon" aria-hidden="true"><use href="#icon-representation"/></svg></span>
-                <div><strong>Text representations</strong><span data-k-copy="methodRepresentation">TF-IDF and BioClinicalBERT embeddings</span></div>
-              </li>
-              <li>
+                <div><strong data-k-copy="sepsis-figure-label-1">Representations</strong><span data-k-copy="sepsis-figure-detail-1">TF-IDF n-grams and BioClinicalBERT embeddings</span></div>
+              </li><li>
                 <span class="method-icon"><svg class="icon" aria-hidden="true"><use href="#icon-classifier"/></svg></span>
-                <div><strong>Classification</strong><span>Machine-learning models</span></div>
-              </li>
-            </ol>
-          </figure>
-        </article>
+                <div><strong data-k-copy="sepsis-figure-label-2">Evaluation</strong><span data-k-copy="sepsis-figure-detail-2">Logistic regression, stochastic gradient descent, and XGBoost</span></div>
+              </li></ol>
+            </figure>
+          </article>
+        <!-- /portfolio:featured -->
       </div>
     </section>
 
@@ -202,48 +295,113 @@
       <div class="shell">
         <div class="section-heading"><h2 id="selected-title">Selected research</h2></div>
         <div class="selected-grid">
-          <article class="project-row" aria-labelledby="privacy-title">
-            <div class="project-visual privacy-visual" aria-hidden="true">
-              <i></i><i></i><i></i>
+          <!-- portfolio:selected -->
+          <article class="project-row" id="privacy-work" data-research-card aria-labelledby="privacy-work-title">
+              <div class="project-visual privacy-visual" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="selected-copy">
+                <div class="project-meta">
+              <strong data-k-copy="privacy-work-role">Healthcare AI privacy research</strong>
+              <span data-k-copy="privacy-work-institution" hidden></span>
+              <span data-k-copy="privacy-work-mentor" hidden></span>
+              <span data-k-copy="privacy-work-date" hidden></span>
             </div>
-            <div class="selected-copy">
-              <p class="project-meta"><strong>Non-Trivial Fellowship</strong><span>Summer 2025</span></p>
-              <h3 id="privacy-title">Healthcare language-model privacy</h3>
-              <p data-k-copy="privacyBridge">My sepsis project asks what a model can learn from clinical records. In my fellowship, I looked at a related question: what should we consider about data privacy when applying language models in healthcare?</p>
-              <p>I explored models adapted to clinical language alongside general-purpose model families and wrote a paper about privacy in this setting. Clinical text can contain details about individuals, which makes privacy part of deciding how these tools should be used.</p>
-              <details class="project-details">
-                <summary>Paper and models</summary>
-                <div class="disclosure-body">
-                  <div class="details-copy"><p>My fellowship paper was titled <cite>Evaluating the Data Privacy of a Large Language Model in Healthcare</cite>. I explored ClinicalBERT and BioClinicalBERT, as well as models from the Llama and Qwen families.</p></div>
-                </div>
-              </details>
+                <h3 data-k-copy="privacy-work-title" id="privacy-work-title">Privacy in healthcare language models</h3>
+                <p data-k-copy="privacy-work-summary">I asked when combinations of individually ordinary attributes can make patient information identifying in a language model’s output. The work explores what empirical privacy evaluations can establish and how that differs from a formal privacy guarantee.</p>
+                <p class="research-outcome"><strong data-k-copy="privacy-work-status" hidden></strong> <span data-k-copy="privacy-work-output">Evaluating the Data Privacy of a Large Language Model in Healthcare</span></p>
+                <details class="project-details"><summary>Research questions and methods</summary><div class="disclosure-body"><div class="details-copy research-questions"><section><h4>My contribution</h4><p data-k-copy="privacy-work-contribution">I wrote a research paper examining information disclosure in healthcare language models and the limits of empirical privacy evaluation.</p></section><section><h4 data-k-copy="privacy-work-q0-title">How can combinations of attributes identify a patient?</h4><p data-k-copy="privacy-work-q0-description">Distinguish re-identification, attribute inference, membership inference, and training-data extraction as different privacy risks. Consider how quasi-identifiers, model memorization, and combined text and visual context affect disclosure.</p></section><section><h4 data-k-copy="privacy-work-q1-title">What can empirical privacy evaluation tell us?</h4><p data-k-copy="privacy-work-q1-description">Explore privacy behavior across ClinicalBERT, BioClinicalBERT, ClinicalGPT, Llama, and Qwen. Consider evaluation prompts, model architecture, fine-tuning and training objectives as factors in measuring privacy risk.</p></section><section><h4 data-k-copy="privacy-work-q2-title">How do privacy guarantees differ from a behavioral test?</h4><p data-k-copy="privacy-work-q2-description">Study pseudonymization and its limits alongside differential privacy, k-anonymity, and zero-knowledge proofs. Examine how statistical utility, identifiability, and the scope of a formal guarantee differ.</p></section><p class="portfolio-links">Related research <a data-k-copy="privacy-work-related-sepsis" href="#sepsis">Identifying sepsis in clinical records</a> · <a data-k-copy="privacy-work-related-ai-literacy" href="#ai-literacy">AI literacy and tiny language models</a></p></div></div></details>
+              </div>
+            </article>
+          <article class="project-row" id="quantum" data-research-card aria-labelledby="quantum-title">
+              <div class="project-visual quantum-visual" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="selected-copy">
+                <div class="project-meta">
+              <strong data-k-copy="quantum-role">Quantum information research</strong>
+              <span data-k-copy="quantum-institution">Cambridge Centre for International Research</span>
+              <span data-k-copy="quantum-mentor">Professor Sergii Strelchuk</span>
+              <span data-k-copy="quantum-date">Started Winter 2026</span>
             </div>
-          </article>
+                <h3 data-k-copy="quantum-title" id="quantum-title">Quantum computational complexity by input</h3>
+                <p data-k-copy="quantum-summary">I study when the structure of a particular input favors a classical or quantum approach. I developed the Queasiness Factor to compare empirical proxies at the instance level, where aggregate accuracy or loss can hide meaningful differences.</p>
+                <p class="research-outcome"><strong data-k-copy="quantum-status">Paper accepted to the CCIR Student Research Symposium</strong> <span data-k-copy="quantum-output">Paper introducing the Queasiness Factor</span></p>
+                <details class="project-details"><summary>Research questions and methods</summary><div class="disclosure-body"><div class="details-copy research-questions"><section><h4>My contribution</h4><p data-k-copy="quantum-contribution">I developed the Queasiness Factor and used the Queasy Sequence Advantage Map to compare classical and quantum complexity proxies on individual inputs.</p></section><section><h4 data-k-copy="quantum-q0-title">Can we measure the difficulty of a single input?</h4><p data-k-copy="quantum-q0-description">Use compression as a proxy related to Kolmogorov complexity and description length, and compare it with per-input loss from an optimized quantum model. Use the Queasiness Factor and Queasy Sequence Advantage Map to examine differences across benchmark tasks.</p></section><section><h4 data-k-copy="quantum-q1-title">How do quantum representations affect the comparison?</h4><p data-k-copy="quantum-q1-description">Compare classical-to-quantum encodings, including angle embeddings, parameterized circuits, entangling layers, and observables. Explore GHZ and W entanglement structures using Hilbert spaces, tensor products, unitary transformations, and expectation values.</p></section><section><h4 data-k-copy="quantum-q2-title">What would count as quantum advantage?</h4><p data-k-copy="quantum-q2-description">Treat differences in proxy scores as properties of the tested encodings and models. A lower empirical loss on a benchmark is evidence about that experiment, while a theoretical quantum speedup requires a separate argument about computational resources.</p></section><p class="portfolio-links">Related research <a data-k-copy="quantum-related-sepsis" href="#sepsis">Identifying sepsis in clinical records</a> · <a data-k-copy="quantum-related-performance" href="#performance">Competitive athletic performance analytics</a></p><p class="portfolio-links" data-full-detail>Context <a href="https://cambridge-research.org/ccir-student-research-symposium/">CCIR Student Research Symposium</a></p></div></div></details>
+              </div>
+            </article>
+          <article class="project-row" id="environmental-research" data-research-card aria-labelledby="environmental-research-title">
+              <div class="project-visual environment-visual" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="selected-copy">
+                <div class="project-meta">
+              <strong data-k-copy="environmental-research-role">Research project</strong>
+              <span data-k-copy="environmental-research-institution">Climate Leaders Fellowship</span>
+              <span data-k-copy="environmental-research-mentor" hidden></span>
+              <span data-k-copy="environmental-research-date" hidden></span>
+            </div>
+                <h3 data-k-copy="environmental-research-title" id="environmental-research-title">Lead pollution at outdoor shooting ranges</h3>
+                <p data-k-copy="environmental-research-summary">I examined how lead from outdoor shooting ranges can accumulate and move through the environment. As a competitive trapshooting athlete, I wanted to understand the implications for the ecosystems and communities around the sport.</p>
+                <p class="research-outcome"><strong data-k-copy="environmental-research-status">Climate Leaders Fellowship Finalist Award</strong> <span data-k-copy="environmental-research-output" hidden></span></p>
+                <details class="project-details"><summary>Research questions and methods</summary><div class="disclosure-body"><div class="details-copy research-questions"><section><h4>My contribution</h4><p data-k-copy="environmental-research-contribution">I researched environmental and human exposure pathways and connected the findings to outreach to shooting-range communities.</p></section><section><h4 data-k-copy="environmental-research-q0-title">Where can contamination and exposure occur?</h4><p data-k-copy="environmental-research-q0-description">Investigate potential pathways through soil and water, possible effects on ecosystems and human health, and how long-term range operations relate to exposure. Explore environmental management and prevention as research and communication topics.</p></section><section><h4 data-k-copy="environmental-research-q1-title">How can communities use the research?</h4><p data-k-copy="environmental-research-q1-description">Connect the research to communication with shooting ranges and shooting communities nationwide. Explore how evidence about environmental health can be shared in ways that make sense to participants in the sport.</p></section><p class="portfolio-links">Related research <a data-k-copy="environmental-research-related-wildfire" href="#wildfire">Wildfire smoke and air-quality trends</a> · <a data-k-copy="environmental-research-related-performance" href="#performance">Competitive athletic performance analytics</a></p><p class="portfolio-links" data-full-detail>Context <a href="https://rusticpathways.com/young-climate-leaders-fellowship">Climate Leaders Fellowship project portfolios</a></p></div></div></details>
+              </div>
+            </article>
+          <article class="project-row" id="wildfire" data-research-card aria-labelledby="wildfire-title">
+              <div class="project-visual privacy-visual" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="selected-copy">
+                <div class="project-meta">
+              <strong data-k-copy="wildfire-role">Research project</strong>
+              <span data-k-copy="wildfire-institution">Climate Leaders Fellowship</span>
+              <span data-k-copy="wildfire-mentor" hidden></span>
+              <span data-k-copy="wildfire-date" hidden></span>
+            </div>
+                <h3 data-k-copy="wildfire-title" id="wildfire-title">Wildfire smoke and air-quality trends</h3>
+                <p data-k-copy="wildfire-summary">I used historical air-quality measurements to explore periods of worsening air quality associated with wildfire smoke and how to show those changes clearly.</p>
 
-          <article class="project-row" aria-labelledby="quantum-title">
-            <div class="project-visual quantum-visual" aria-hidden="true">
-              <i></i><i></i><i></i>
+                <details class="project-details"><summary>Research questions and methods</summary><div class="disclosure-body"><div class="details-copy research-questions"><section><h4>My contribution</h4><p data-k-copy="wildfire-contribution">I developed time-series visuals to explain how local air-quality measurements changed during periods associated with wildfire smoke.</p></section><section><h4 data-k-copy="wildfire-q0-title">What can historical AQI reveal?</h4><p data-k-copy="wildfire-q0-description">Study trends in the Air Quality Index and the connection among particulate matter, smoke, and environmental health. Create time-series visualizations that make the timing and limits of the evidence clear.</p></section><p class="portfolio-links">Related research <a data-k-copy="wildfire-related-sepsis" href="#sepsis">Identifying sepsis in clinical records</a> · <a data-k-copy="wildfire-related-environmental-research" href="#environmental-research">Lead pollution at outdoor shooting ranges</a> · <a data-k-copy="wildfire-related-aeromood" href="#aeromood">Aeromood · Environmental sentiment analysis</a></p><p class="portfolio-links" data-full-detail>Context <a href="https://rusticpathways.com/young-climate-leaders-fellowship">Climate Leaders Fellowship project portfolios</a></p></div></div></details>
+              </div>
+            </article>
+          <article class="project-row" id="aeromood" data-research-card aria-labelledby="aeromood-title">
+              <div class="project-visual quantum-visual" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="selected-copy">
+                <div class="project-meta">
+              <strong data-k-copy="aeromood-role">Research project</strong>
+              <span data-k-copy="aeromood-institution" hidden></span>
+              <span data-k-copy="aeromood-mentor" hidden></span>
+              <span data-k-copy="aeromood-date" hidden></span>
             </div>
-            <div class="selected-copy">
-              <p class="project-meta"><strong>Cambridge CCIR</strong><span>Mentor Prof. Sergii Strelchuk</span><span>Started Winter 2026</span></p>
-              <h3 id="quantum-title">Quantum information &amp; instance complexity</h3>
-              <p>A computational problem can have easy and difficult instances. I’m studying what makes an individual input hard and how a classical description of an input relates to the quantum task it defines.</p>
-              <p>I’m drawn to the shift from asking about the hardest case overall to asking which features of a particular input make a difference.</p>
-              <details class="project-details">
-                <summary>Research questions</summary>
-                <div class="disclosure-body">
-                  <div class="details-copy"><p>My current work looks at questions about instance complexity involving “queasy inputs,” as well as questions related to GHZ and W states, two families of entangled quantum states.</p></div>
-                </div>
-              </details>
-            </div>
-          </article>
+                <h3 data-k-copy="aeromood-title" id="aeromood-title">Aeromood · Environmental sentiment analysis</h3>
+                <p data-k-copy="aeromood-summary">I explored how to turn unstructured online discussion about environmental issues into data for sentiment analysis.</p>
 
-          <article class="project-row research-note" id="environmental-research" aria-labelledby="environmental-title">
-            <div class="selected-copy">
-              <h3 id="environmental-title" data-k-copy="environmentalTitle">Lead pollution from trapshooting</h3>
-              <p data-k-copy="environmentalSummary">I studied how lead from trapshooting can spread into the surrounding environment.</p>
+                <details class="project-details"><summary>Research questions and methods</summary><div class="disclosure-body"><div class="details-copy research-questions"><section><h4>My contribution</h4><p data-k-copy="aeromood-contribution">I explored collecting and preprocessing online text for sentiment analysis and how contextual ambiguity affects interpretation.</p></section><section><h4 data-k-copy="aeromood-q0-title">How reliably can a model interpret sentiment?</h4><p data-k-copy="aeromood-q0-description">Explore web scraping and text preprocessing to structure heterogeneous online text. Investigate sentiment classification and the value of language models when wording, ambiguity, and context complicate labels.</p></section><p class="portfolio-links">Related research <a data-k-copy="aeromood-related-wildfire" href="#wildfire">Wildfire smoke and air-quality trends</a> · <a data-k-copy="aeromood-related-ai-literacy" href="#ai-literacy">AI literacy and tiny language models</a> · <a data-k-copy="aeromood-related-sepsis" href="#sepsis">Identifying sepsis in clinical records</a></p></div></div></details>
+              </div>
+            </article>
+          <article class="project-row" id="ai-literacy" data-research-card aria-labelledby="ai-literacy-title">
+              <div class="project-visual environment-visual" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="selected-copy">
+                <div class="project-meta">
+              <strong data-k-copy="ai-literacy-role">Research project</strong>
+              <span data-k-copy="ai-literacy-institution">Independent project</span>
+              <span data-k-copy="ai-literacy-mentor" hidden></span>
+              <span data-k-copy="ai-literacy-date" hidden></span>
             </div>
-          </article>
+                <h3 data-k-copy="ai-literacy-title" id="ai-literacy-title">AI literacy and tiny language models</h3>
+                <p data-k-copy="ai-literacy-summary">I explore how people interpret search results and generated text, and how a small interactive language model can help explain the difference.</p>
+
+                <details class="project-details"><summary>Research questions and methods</summary><div class="disclosure-body"><div class="details-copy research-questions"><section><h4>My contribution</h4><p data-k-copy="ai-literacy-contribution">I explored interactive demonstrations that compare search and generation and show how changes to a prompt affect the output.</p></section><section><h4 data-k-copy="ai-literacy-q0-title">How can users see when a model is making something up?</h4><p data-k-copy="ai-literacy-q0-description">Compare retrieval with generation, demonstrate hallucinations and changes between prompts, and explore how tiny language models can support visible, low-barrier educational experiments.</p></section><p class="portfolio-links">Related research <a data-k-copy="ai-literacy-related-privacy-work" href="#privacy-work">Privacy in healthcare language models</a> · <a data-k-copy="ai-literacy-related-aeromood" href="#aeromood">Aeromood · Environmental sentiment analysis</a></p></div></div></details>
+              </div>
+            </article>
+          <article class="project-row research-wide" id="performance" data-research-card aria-labelledby="performance-title">
+              <div class="project-visual privacy-visual" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="selected-copy">
+                <div class="project-meta">
+              <strong data-k-copy="performance-role">Research project</strong>
+              <span data-k-copy="performance-institution">Independent project</span>
+              <span data-k-copy="performance-mentor" hidden></span>
+              <span data-k-copy="performance-date" hidden></span>
+            </div>
+                <h3 data-k-copy="performance-title" id="performance-title">Competitive athletic performance analytics</h3>
+                <p data-k-copy="performance-summary">I study how longitudinal competition scores can distinguish short-term variation from changes in overall athletic performance.</p>
+
+                <details class="project-details"><summary>Research questions and methods</summary><div class="disclosure-body"><div class="details-copy research-questions"><section><h4>My contribution</h4><p data-k-copy="performance-contribution">I explored how structured competition records and visualizations can turn repeated scores into feedback for training.</p></section><section><h4 data-k-copy="performance-q0-title">What does one score leave out?</h4><p data-k-copy="performance-q0-description">Organize longitudinal scores, compare individual results with trends, and use statistical visualizations to make variation and feedback easier to interpret.</p></section><p class="portfolio-links">Related research <a data-k-copy="performance-related-quantum" href="#quantum">Quantum computational complexity by input</a> · <a data-k-copy="performance-related-wildfire" href="#wildfire">Wildfire smoke and air-quality trends</a></p></div></div></details>
+              </div>
+            </article>
+          <!-- /portfolio:selected -->
         </div>
       </div>
     </section>
@@ -323,44 +481,89 @@
         <div class="about-grid">
           <div class="about-copy">
             <h2 id="about-title" data-k-copy="aboutTitle">Hi! I’m Hedy.</h2>
-            <p data-k-copy="aboutLearning">Math is often where I start. When a research topic is new to me, I like to work through a small example and ask which assumptions make it work. Then I can see what changes when I vary one of them.</p>
-            <p data-k-copy="aboutResearch">Studying sepsis prediction and language-model privacy has given me two ways to think about clinical data: what it can help us learn and what information about an individual we need to protect. I’m also interested in theoretical computer science, cybersecurity, and quantum information, where many of the questions I return to are about what can be computed and why.</p>
-            <p data-k-copy="personal">I captain the math team at The Bear Creek School. I enjoy competition math because one unexpected observation can change how I approach a problem. Outside school, I compete in trapshooting nationally and internationally.</p>
+            <p data-k-copy="aboutLearning">I like starting with a small example and changing one assumption at a time. That habit ties together my interests in discrete math, computational complexity, information privacy, quantum computing, and statistical learning.</p>
+            <p data-k-copy="aboutResearch">My work applies those ideas to healthcare and environmental questions. In the long term, I want to understand the mathematical foundations of computation: what can be represented, what a model can infer, and how much work an input requires.</p>
+            <p data-k-copy="personal">I captain the math team at The Bear Creek School and compete in Olympic trapshooting. In competition, a small change can affect a single result even when the overall score looks steady. I bring the same attention to individual outcomes to my work on computational complexity, and the same calm under pressure to collaborative research.</p>
           </div>
           <div class="background-grid">
             <div class="background-primary">
               <div class="background-group">
                 <h3 class="label">Education</h3>
                 <p class="entry-title" data-k-copy="school">The Bear Creek School</p>
-                <p data-full-detail>Class of 2028</p>
+                <p data-k-copy="graduation">Class of 2028</p>
               </div>
               <div class="background-group">
                 <h3 class="label">Technical skills</h3>
-                <dl class="skills">
-                  <div><dt>Languages</dt><dd>Python, Java, R, JavaScript</dd></div>
-                  <div><dt>Quantum computing</dt><dd>Qiskit</dd></div>
-                </dl>
+                <!-- portfolio:technical -->
+                <details class="program-details"><summary><span data-k-copy="skill-languages-title">Programming and collaboration</span></summary><div class="disclosure-body"><div class="details-copy">
+                    <p data-k-copy="skill-languages-state" class="skill-state">Used across projects</p>
+                    <p data-k-copy="skill-languages-definition">Python, R, and JavaScript for computation and interfaces; Java in my programming background. I use GitHub for collaboration and GitHub Pages to publish this site.</p>
+
+                    <p class="portfolio-links">Related research <a data-k-copy="skill-languages-related-sepsis" href="#sepsis">Identifying sepsis in clinical records</a> · <a data-k-copy="skill-languages-related-ai-literacy" href="#ai-literacy">AI literacy and tiny language models</a></p></div></div></details>
+                <details class="program-details"><summary><span data-k-copy="skill-statistics-title">Statistical computing and evaluation</span></summary><div class="disclosure-body"><div class="details-copy">
+                    <p data-k-copy="skill-statistics-state" class="skill-state">Applied in research</p>
+                    <p data-k-copy="skill-statistics-definition">NumPy, pandas, preprocessing, feature engineering, exploratory analysis, regression, classification, time series, bootstrap confidence intervals, and visualization. In clinical work I use cross-validation, class-imbalance mitigation, and held-out evaluation.</p>
+                    <p data-full-detail>Foundations Probability, Regression</p>
+                    <p class="portfolio-links">Related research <a data-k-copy="skill-statistics-related-sepsis" href="#sepsis">Identifying sepsis in clinical records</a> · <a data-k-copy="skill-statistics-related-wildfire" href="#wildfire">Wildfire smoke and air-quality trends</a> · <a data-k-copy="skill-statistics-related-performance" href="#performance">Competitive athletic performance analytics</a></p></div></div></details>
+                <details class="program-details"><summary><span data-k-copy="skill-learning-title">Machine learning and model comparison</span></summary><div class="disclosure-body"><div class="details-copy">
+                    <p data-k-copy="skill-learning-state" class="skill-state">Applied and explored</p>
+                    <p data-k-copy="skill-learning-definition">scikit-learn and XGBoost for comparisons of logistic regression, stochastic gradient descent and gradient boosting. PyTorch, sequence models, representation learning, optimization and hyperparameter exploration are part of my broader technical study.</p>
+                    <p data-full-detail>Foundations Linear algebra, Probability</p>
+                    <p class="portfolio-links">Related research <a data-k-copy="skill-learning-related-sepsis" href="#sepsis">Identifying sepsis in clinical records</a> · <a data-k-copy="skill-learning-related-aeromood" href="#aeromood">Aeromood · Environmental sentiment analysis</a></p></div></div></details>
+                <details class="program-details"><summary><span data-k-copy="skill-language-models-title">NLP and multimodal models</span></summary><div class="disclosure-body"><div class="details-copy">
+                    <p data-k-copy="skill-language-models-state" class="skill-state">Applied and explored</p>
+                    <p data-k-copy="skill-language-models-definition">TF-IDF, n-grams, contextual embeddings, semantic search and evaluation. I’ve explored Hugging Face transformers, BERT variants, ClinicalGPT, Llama, Qwen, SmolVLM, zero-shot learning, fine-tuning and LoRA, prompting, and vision-language models. Google Colab and Amazon SageMaker are part of my platform exposure.</p>
+                    <p data-full-detail>Foundations Probability, Supervised learning</p>
+                    <p class="portfolio-links">Related research <a data-k-copy="skill-language-models-related-sepsis" href="#sepsis">Identifying sepsis in clinical records</a> · <a data-k-copy="skill-language-models-related-privacy-work" href="#privacy-work">Privacy in healthcare language models</a> · <a data-k-copy="skill-language-models-related-ai-literacy" href="#ai-literacy">AI literacy and tiny language models</a> · <a data-k-copy="skill-language-models-related-aeromood" href="#aeromood">Aeromood · Environmental sentiment analysis</a></p></div></div></details>
+                <details class="program-details"><summary><span data-k-copy="skill-quantum-methods-title">Quantum computation and information</span></summary><div class="disclosure-body"><div class="details-copy">
+                    <p data-k-copy="skill-quantum-methods-state" class="skill-state">Applied and studied</p>
+                    <p data-k-copy="skill-quantum-methods-definition">PennyLane and Qiskit, parameterized circuits, simulation, quantum data encoding, variational algorithms, and hybrid classical–quantum models. Hilbert spaces, tensor products, observables, and measurement connect the mathematics to the circuits.</p>
+                    <p data-full-detail>Foundations Linear algebra, Complex vector spaces</p>
+                    <p class="portfolio-links">Related research <a data-k-copy="skill-quantum-methods-related-quantum" href="#quantum">Quantum computational complexity by input</a></p></div></div></details>
+                <details class="program-details"><summary><span data-k-copy="skill-theory-title">Theory and mathematical foundations</span></summary><div class="disclosure-body"><div class="details-copy">
+                    <p data-k-copy="skill-theory-state" class="skill-state">Studied and explored</p>
+                    <p data-k-copy="skill-theory-definition">Computability, discrete mathematics, proofs and algorithms, instance complexity, Kolmogorov complexity, compression, functional analysis, calculus, probability, and optimization. I’m interested in how these ideas constrain what a computation can extract from an input.</p>
+                    <p data-full-detail>Foundations Proof techniques, Discrete mathematics</p>
+                    <p class="portfolio-links">Related research <a data-k-copy="skill-theory-related-quantum" href="#quantum">Quantum computational complexity by input</a> · <a data-k-copy="skill-theory-related-performance" href="#performance">Competitive athletic performance analytics</a></p></div></div></details>
+                <details class="program-details"><summary><span data-k-copy="skill-privacy-concepts-title">Privacy and information security</span></summary><div class="disclosure-body"><div class="details-copy">
+                    <p data-k-copy="skill-privacy-concepts-state" class="skill-state">Studied and evaluated</p>
+                    <p data-k-copy="skill-privacy-concepts-definition">Quasi-identifiers, k-anonymity, differential privacy, zero-knowledge proofs, memorization, re-identification, data leakage, attribute and membership inference, empirical evaluation, and the privacy–utility trade-off. I distinguish techniques I study from guarantees a system actually provides.</p>
+                    <p data-full-detail>Foundations Probability, Information representation</p>
+                    <p class="portfolio-links">Related research <a data-k-copy="skill-privacy-concepts-related-privacy-work" href="#privacy-work">Privacy in healthcare language models</a> · <a data-k-copy="skill-privacy-concepts-related-ai-literacy" href="#ai-literacy">AI literacy and tiny language models</a></p></div></div></details>
+                <details class="program-details"><summary><span data-k-copy="skill-research-methods-title">Research design and communication</span></summary><div class="disclosure-body"><div class="details-copy">
+                    <p data-k-copy="skill-research-methods-state" class="skill-state">Applied across projects</p>
+                    <p data-k-copy="skill-research-methods-definition">Literature review, hypothesis development, experimental design, mathematical modeling, benchmark construction, reproducible pipelines, statistical evaluation, academic writing, visualization, technical communication, and interdisciplinary research.</p>
+
+                    <p class="portfolio-links">Related research <a data-k-copy="skill-research-methods-related-sepsis" href="#sepsis">Identifying sepsis in clinical records</a> · <a data-k-copy="skill-research-methods-related-wildfire" href="#wildfire">Wildfire smoke and air-quality trends</a> · <a data-k-copy="skill-research-methods-related-environmental-research" href="#environmental-research">Lead pollution at outdoor shooting ranges</a></p></div></div></details>
+                <!-- /portfolio:technical -->
               </div>
             </div>
 
             <div class="background-group experience">
               <h3 class="label">Programs &amp; activities</h3>
-              <ul class="experience-list">
-                <li><strong data-k-copy="summerMath">AwesomeMath</strong><span data-through-broader>Two summers</span></li>
-                <li><strong data-k-copy="theoryProgram">PACT</strong><span data-through-broader>Theoretical computer science</span></li>
-                <li><strong data-k-copy="aiProgram">Kode with Klossy</strong><span data-through-broader data-k-copy="aiRole">AI Scholar · Summer 2025</span></li>
-                <li><strong data-k-copy="computingClub">Competitive Computer Science Club</strong><span data-k-copy="computingRole">Secretary</span></li>
-                <li><strong data-k-copy="mathTeam">Math Team</strong><span data-k-copy="mathRole">Captain</span></li>
+              <ul class="experience-list portfolio-programs">
+                <!-- portfolio:programs -->
+                <li><details class="program-details"><summary><span data-k-copy="program-nontrivial-name">Non-Trivial</span></summary><div class="disclosure-body"><div class="details-copy"><p data-k-copy="program-nontrivial-detail">Advanced from Research Foundations to Research Fellow. The reported acceptance rate across all applicants was 2%.</p><p class="portfolio-links" data-full-detail>Context <a href="https://www.non-trivial.org/faqs?record_id=rectZoFqVlCEoVUOI">Non-Trivial admissions FAQ</a></p></div></div></details></li>
+                <li><details class="program-details"><summary><span data-k-copy="program-pact-name">Program in Algorithmic and Combinatorial Thinking (PACT)</span></summary><div class="disclosure-body"><div class="details-copy"><p data-k-copy="program-pact-detail">Studied proof-based algorithms, combinatorics, set theory, logic, discrete probability, and the modular arithmetic and number theory behind cryptography.</p><p class="portfolio-links" data-full-detail>Context <a href="https://algorithmicthinking.org/overview">PACT program overview</a></p></div></div></details></li>
+                <li><details class="program-details"><summary><span data-k-copy="program-awesomemath-name">AwesomeMath and independent mathematical study</span></summary><div class="disclosure-body"><div class="details-copy"><p data-k-copy="program-awesomemath-detail">Two summers. Practiced proofs in algebra, combinatorics, geometry and number theory. Independently explored complex numbers, vector spaces, linear maps, functional analysis, optimization, calculus and probability.</p><p class="portfolio-links" data-full-detail>Context <a href="https://www.awesomemath.org/summer-program/overview/program-information/">AwesomeMath summer program</a></p></div></div></details></li>
+                <li><details class="program-details"><summary><span data-k-copy="program-kwk-name">Kode With Klossy</span></summary><div class="disclosure-body"><div class="details-copy"><p data-k-copy="program-kwk-detail">AI Scholar · Summer 2025. Collaborated on a financial-literacy chatbot and explored data preprocessing, model adaptation, retrieval, prompt design, reliability, and responsible AI guardrails.</p><p class="portfolio-links" data-full-detail>Context <a href="https://www.kodewithklossy.com/impact">Kode With Klossy impact</a></p></div></div></details></li>
+                <li><details class="program-details"><summary><span data-k-copy="program-quantum-programs-name">Quantum Quest · Stanford Quantum High School · Quantum Quickstart</span></summary><div class="disclosure-body"><div class="details-copy"><p data-k-copy="program-quantum-programs-detail">Studied state vectors, quantum gates, measurement probabilities, superposition, entanglement, tensor products, and how linear algebra translates into quantum circuits and algorithms.</p><p class="portfolio-links" data-full-detail>Context <a href="https://www.quantum-quest.org/">Quantum Quest</a> · <a href="https://qc.stanford.edu/initiatives/high-school-course/">Stanford High School Quantum Computing Course</a> · <a href="https://chicagoquantum.org/education-and-training/quantum-quickstart">Chicago Quantum Exchange Quantum Quickstart</a></p></div></div></details></li>
+                <li><details class="program-details"><summary><span data-k-copy="program-iquhack-name">MIT iQuHACK · BlueQubit Peaked Circuits Challenge</span></summary><div class="disclosure-body"><div class="details-copy"><p data-k-copy="program-iquhack-detail">Explored how circuit structure shapes measurement distributions and strategies for identifying high-probability circuit outcomes in a collaborative challenge.</p><p class="portfolio-links" data-full-detail>Context <a href="https://engineering.brown.edu/news/2026-02-19/2026-mit-iquhack">Brown Engineering report on MIT iQuHACK</a></p></div></div></details></li>
+                <li><details class="program-details"><summary><span data-k-copy="program-computing-club-name">Competitive Computer Science Club</span></summary><div class="disclosure-body"><div class="details-copy"><p data-k-copy="program-computing-club-detail">Secretary</p></div></div></details></li>
+                <li><details class="program-details"><summary><span data-k-copy="program-math-team-name">Math Team</span></summary><div class="disclosure-body"><div class="details-copy"><p data-k-copy="program-math-team-detail">Captain</p></div></div></details></li>
+                <!-- /portfolio:programs -->
               </ul>
             </div>
 
             <aside class="distinction" aria-labelledby="distinction-title">
               <h3 id="distinction-title" class="label">Selected distinctions</h3>
               <ul>
-                <li data-k-copy="mathAwards">Three-time AIME qualifier</li>
-                <li data-through-broader data-k-copy="stateAward">Fourth place with my team at a Washington state math competition</li>
-                <li data-through-broader data-k-copy="sportAward">First place, U18, at the National Junior Olympics</li>
-                <li data-through-broader><a href="#environmental-research" data-k-copy="climateAward">Climate Leaders Fellow finalist</a></li>
+                <!-- portfolio:distinctions -->
+                <li><span data-k-copy="award-0">Three-time AIME qualifier</span></li>
+                <li data-through-broader><span data-k-copy="award-1">Fourth place with my team at a Washington state math competition</span></li>
+                <li><span data-k-copy="award-2">2026 Women’s U18 International Trap Junior Olympic champion</span></li>
+                <li><a data-k-copy="award-3" href="#environmental-research">Climate Leaders Fellowship Finalist Award</a></li>
+                <!-- /portfolio:distinctions -->
               </ul>
             </aside>
           </div>
@@ -372,7 +575,7 @@
       <div class="shell connect-inner">
         <div>
           <h2 id="connect-title">Connect</h2>
-          <p>I’m interested in conversations about healthcare machine learning, privacy, and the theory behind computing.</p>
+          <p data-k-copy="contactIntro">I’m interested in conversations about healthcare machine learning, environmental data, privacy, and the theory behind computing.</p>
         </div>
         <div>
         <button id="reveal-contact" class="copy-button" type="button" aria-controls="public-contact" aria-expanded="false" hidden>Reveal public contact details</button>

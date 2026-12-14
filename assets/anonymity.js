@@ -1,8 +1,10 @@
-import { analyze, levels, sourceRows, surveyCounts, surveySize } from "./anonymity-model.mjs";
+import { analyze, bits, dependence, levels, sourceRows, surveySize } from "./anonymity-model.mjs";
 import { broaderCopy } from "./anonymity-copy.mjs";
+import { evidence } from "./portfolio-evidence.mjs";
 
 const svgNamespace = "http://www.w3.org/2000/svg";
 const numbers = new Intl.NumberFormat("en-US");
+const precision = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 const percentages = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 2 });
 const thumbStops = [0, 50, 100];
 
@@ -19,11 +21,11 @@ function makeGraphic(svg) {
   });
 
   return (groups) => {
-    const total = groups.reduce((count, group) => count + group.count, 0);
+    const total = groups.reduce((count, group) => count + group, 0);
     let left = 5;
     const usableWidth = 390;
     shapes.forEach((frame, index) => {
-      const width = groups[index] ? usableWidth * groups[index].count / total : 0;
+      const width = groups[index] ? usableWidth * groups[index] / total : 0;
       frame.style.width = `${width}px`;
       frame.style.transform = `translateX(${left}px)`;
       frame.style.opacity = index < groups.length ? "1" : "0";
@@ -86,7 +88,7 @@ function updateCopy(element, copy, reducedMotion) {
   fadeIn.onfinish = finish;
 }
 
-export function enableAnonymity(reducedMotion) {
+export function enableAnonymity(reducedMotion, onLevelChange = () => {}) {
   const section = document.querySelector("#k-anonymity");
   if (!section) return;
 
@@ -99,15 +101,15 @@ export function enableAnonymity(reducedMotion) {
   const description = section.querySelector("#match-description");
   const announcement = section.querySelector("#anonymity-announcement");
   const referenceDescription = section.querySelector("#reference-description");
-  const profileValues = section.querySelector("#profile-values");
-  const profileFields = [...profileValues.querySelectorAll("[data-profile-field]")];
+  const jointInformation = section.querySelector("#joint-information");
+  const wholePortfolio = section.querySelector("#whole-portfolio");
+  const conditionalResults = section.querySelector("#conditional-results");
+  const awardBound = section.querySelector("#award-bound");
+  const dependenceResult = section.querySelector("#dependence-result");
+  const dependenceChoice = section.querySelector("#dependence-choice");
   const bar = document.querySelector("#generalization-bar");
   const activeLevel = bar.querySelector("#active-generalization");
   const resetButtons = [...document.querySelectorAll("[data-restore-detail]")];
-  const mentorship = document.querySelector("#featured-mentor");
-  const projectDate = document.querySelector("#featured-date");
-  const startDate = document.querySelector("#featured-start");
-  const featuredFacts = document.querySelector(".featured-facts");
   const fullOnly = [...document.querySelectorAll("[data-full-detail]")];
   const untilBroadest = [...document.querySelectorAll("[data-through-broader]")];
   const headerContact = document.querySelector(".header-github");
@@ -123,13 +125,16 @@ export function enableAnonymity(reducedMotion) {
     return { element, full, key: element.dataset.kCopy };
   });
 
-  referenceDescription.textContent = `The table uses 2012 follow-up answers from the U.S. High School Longitudinal Study of 2009. It includes ${numbers.format(surveySize)} complete cases among the first ${numbers.format(sourceRows)} records in the public release, plus one portfolio record. The site uses aggregate counts only.`;
-  const overlap = section.querySelector("#survey-overlap");
+  referenceDescription.textContent = `Observed counts use ${numbers.format(surveySize)} complete cases from the first ${numbers.format(sourceRows)} public records in file order, from the 2012 follow-up of the US High School Longitudinal Study of 2009. The analysis uses an unweighted historical sample and does not add my record.`;
   const share = (count) => percentages.format(count / surveySize);
-  overlap.textContent = `Across school sectors, ${share(surveyCounts.math)} reported math competitions, ${share(surveyCounts.sports)} reported organized sports outside school, and ${share(surveyCounts.both)} reported both.`;
-  referenceDescription.hidden = false;
-  overlap.hidden = false;
-  profileValues.hidden = false;
+  const formatBits = (value) => value === null ? "Unmeasured" : `${precision.format(value)} bits`;
+
+  function showDependence() {
+    const { lowest, highest, observed, underIndependence } = dependence(dependenceChoice.value);
+    dependenceResult.textContent = `The two sample marginals alone allow ${numbers.format(lowest)} to ${numbers.format(highest)} matches. Independence would predict ${precision.format(underIndependence)}. The observed overlap is ${numbers.format(observed)} (${share(observed)}).`;
+  }
+  dependenceChoice.addEventListener("change", showDependence);
+  showDependence();
 
   let currentLevel;
   let dragPointer;
@@ -168,7 +173,7 @@ export function enableAnonymity(reducedMotion) {
   function render(level, announce = true) {
     glideTo(level);
     if (level === currentLevel) return;
-    const { profile, profileSize: matching, matchingRespondents, k, groups } = analyze(level);
+    const { matchingRespondents, k, groups, trail, jointBits, awardBound: interval } = analyze(level);
     currentLevel = level;
     const stageName = levels[level];
     const reset = level === 0;
@@ -180,31 +185,44 @@ export function enableAnonymity(reducedMotion) {
     resetButtons.forEach((button) => button.setAttribute("aria-disabled", String(reset)));
 
     const copy = broaderCopy[level - 1];
-    if (announce) {
-      for (const { element, full, key } of copyBindings) {
-        updateCopy(element, copy?.[key] ?? full, reducedMotion);
-      }
+    for (const { element, full, key } of copyBindings) {
+      const next = copy && Object.hasOwn(copy, key) ? copy[key] : full;
+      const hidden = next == null;
+      if (announce) updateCopy(element, next ?? "", reducedMotion);
+      element.hidden = hidden;
     }
     document.title = reset ? defaultTitle : `${copy.name} | Research Portfolio`;
     for (const element of fullOnly) element.hidden = !reset;
     for (const element of untilBroadest) element.hidden = level === 2;
-    mentorship.hidden = !reset;
-    projectDate.hidden = level === 2;
-    featuredFacts.hidden = mentorship.hidden && projectDate.hidden;
-    startDate.textContent = ["Winter 2025", "2025", ""][level];
     updateContact(reset);
 
     graphic(groups);
-    profileSize.textContent = numbers.format(matching);
-    datasetK.textContent = numbers.format(k);
-    description.textContent = `${numbers.format(matchingRespondents)} of ${numbers.format(surveySize)} survey respondents match (${share(matchingRespondents)}).`;
-    for (const field of profileFields) {
-      const value = profile[field.dataset.profileField];
-      field.parentElement.hidden = value === undefined;
-      field.textContent = typeof value === "boolean" ? (value ? "Yes" : "No") : (value ?? "");
-    }
+    profileSize.textContent = numbers.format(matchingRespondents);
+    jointInformation.textContent = formatBits(jointBits);
+    datasetK.textContent = `Dataset-wide k for these survey fields is ${numbers.format(k)}, the size of the sample’s smallest observed group.`;
+    description.textContent = `${share(matchingRespondents)} of ${numbers.format(surveySize)} survey records · Dataset-wide k = ${numbers.format(k)}`;
+    wholePortfolio.textContent = interval === null ?
+      "Portfolio-wide match and information content are unquantified." :
+      `At most ${interval.upper} documented recipient of the exact title. Matches across the entire portfolio are unmeasured.`;
+    awardBound.hidden = interval === null;
+    const { numerator, denominator } = evidence.champion.measure;
+    awardBound.textContent = interval === null ? "" :
+      `USA Shooting lists ${numerator} champion among ${denominator} results in the 2026 Women’s U18 trap category (${formatBits(bits(numerator, denominator))} within that event category). Any match requiring that exact title is bounded by the announced winner count. This does not measure overlap with my other attributes or prevalence among US students.`;
+    conditionalResults.replaceChildren(...trail.map(({ label, matches, addedBits }) => {
+      const row = document.createElement("tr");
+      for (const value of [label, numbers.format(matches), formatBits(addedBits)]) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      return row;
+    }));
+    const strongest = trail.reduce((first, item) => item.addedBits > first.addedBits ? item : first);
+    section.querySelector("#strongest-condition").textContent =
+      `Largest step in this sequence: ${strongest.label.toLowerCase()} (${formatBits(strongest.addedBits)} added).`;
+    onLevelChange(level);
     if (announce) {
-      announcement.textContent = `${stageName}. ${description.textContent} My group including me: ${numbers.format(matching)}. Dataset-wide k: ${numbers.format(k)}.`;
+      announcement.textContent = `${stageName}. ${numbers.format(matchingRespondents)} survey matches. Dataset-wide k: ${numbers.format(k)}. Joint sample information: ${formatBits(jointBits)}.`;
     }
   }
 

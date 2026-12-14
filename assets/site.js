@@ -1,4 +1,5 @@
 import { enableAnonymity } from "./anonymity.js";
+import { enableResearchSearch } from "./portfolio-search.mjs";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -280,5 +281,5 @@ function enablePrivacyDemo() {
 
 enableDisclosures();
 enableEmailCopy();
-enableAnonymity(reducedMotion);
+enableAnonymity(reducedMotion, enableResearchSearch());
 enablePrivacyDemo();

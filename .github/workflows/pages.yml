@@ -6,6 +6,7 @@ on:
     paths:
       - index.html
       - assets/**
+      - sepsis-cultures-proj/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -34,9 +35,10 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Stage public files
         run: |
-          mkdir _site
+          mkdir -p _site/sepsis-cultures-proj
           cp index.html _site/
           cp -R assets _site/assets
+          cp sepsis-cultures-proj/index.html _site/sepsis-cultures-proj/index.html
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:

@@ -1,4 +1,4 @@
-# Hedy Tang’s research portfolio
+# Research portfolio
 
 ## k-Anonymity and evidence
 

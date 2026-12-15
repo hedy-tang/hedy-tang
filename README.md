@@ -1,9 +1,5 @@
 # Hedy Tang’s research portfolio
 
-## Portfolio content
-
-[The content data](assets/portfolio-data.mjs) holds the profile, research questions, explanatory text, experience categories, three disclosure levels, and links among projects. The full-detail HTML is checked in for a static deployment. Run `node scripts/render-portfolio.mjs` after editing the data or `node scripts/render-portfolio.mjs --check` to verify it. Research search uses only the text available at the selected disclosure level. The Non-Trivial program advancement and healthcare privacy paper are entered separately.
-
 ## k-Anonymity and evidence
 
 [Evidence records](assets/portfolio-evidence.mjs) describe each source and its local denominator, year, calculation method, usable scope, or missing measurement. Named affiliations, research projects, technical depth, awards, and leadership generalize throughout the portfolio. The comparison panel identifies the areas whose joint contributions cannot be estimated. The Non-Trivial rate is owner-reported for all applicants and appears only as program context at full detail.

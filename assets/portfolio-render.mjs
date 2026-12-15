@@ -65,6 +65,7 @@ export function renderFeatured() {
       <div class="featured-meta">${projectMetadata(project)}</div>
       ${field("sepsis-summary", project.summary, "p")}
       ${outcome(project)}
+      <p data-full-detail><a class="button button-secondary" href="./sepsis-cultures-proj/">Read the paper abstract</a></p>
       ${disclosure("Research questions and methods", questions(project))}
     </div>
     <figure class="method-figure" aria-labelledby="figure-title">

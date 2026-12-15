@@ -342,96 +342,7 @@ main:focus:not(:focus-visible) { outline: none; }
 .new-copy { border-radius: 0.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .copy-echo { position: absolute; inset: 0; pointer-events: none; user-select: none; }
 
-.related-demo { margin-block: 0 clamp(2.3rem, 5vw, 4.1rem); }
-.related-demo > summary { width: 100%; padding-inline: 0.8rem; border: 1px solid var(--line); border-radius: 0.42rem; background: var(--white); }
-.related-demo .privacy-demo { max-width: 42rem; margin-block-start: 0.7rem; }
-
-.privacy-demo {
-  min-width: 0;
-  padding: clamp(1.1rem, 2.7vw, 1.9rem);
-  border: 1px solid #C9DEDA;
-  border-radius: 0.9rem;
-  background: var(--white);
-  box-shadow: 0 0.85rem 2rem rgb(16 59 58 / 6%);
-}
-
-.demo-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.65rem; }
-.demo-label { color: var(--teal); font-size: 0.9rem; font-weight: 730; }
 .data-label { padding: 0.16rem 0.48rem; border: 1px solid #CDE1DB; border-radius: 0.32rem; background: var(--teal-wash); color: var(--teal-dark); font-size: 0.75rem; font-weight: 675; }
-.privacy-demo h2 { margin-block: 0.72rem 0.55rem; font-size: clamp(1.5rem, 2.45vw, 2.22rem); font-weight: 745; letter-spacing: -0.036em; }
-.demo-intro { max-width: 48ch; color: var(--muted); font-size: 0.92rem; }
-noscript .demo-intro { margin-block-start: 0.65rem; }
-
-.release-figure, .comparison-figure {
-  padding: 0.55rem 0.75rem 0.38rem;
-  border: 1px solid #DFE7EE;
-  border-radius: 0.52rem;
-  background: #F4F7FC;
-}
-
-.release-figure { margin-block-start: 1rem; }
-.release-figure figcaption, .comparison-figure figcaption { color: var(--ink); font-size: 0.8rem; font-weight: 690; }
-.release-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; }
-.release-figure figcaption span { color: var(--muted); font-size: 0.75rem; font-weight: 520; }
-
-.privacy-chart { display: block; width: 100%; height: auto; overflow: visible; }
-.chart-grid { fill: none; stroke: #CBD8E9; stroke-width: 1; stroke-dasharray: 2 5; }
-.chart-axis { fill: none; stroke: #8796A7; stroke-width: 1; }
-.chart-range { fill: #E9F1FC; }
-.chart-area { fill: #4F6FD5; fill-opacity: 0.2; }
-.chart-area.neighbor { fill: var(--teal); fill-opacity: 0.16; }
-.chart-curve { fill: none; stroke: var(--blue); stroke-width: 2; }
-.chart-curve.neighbor { stroke: var(--teal); stroke-dasharray: 6 4; }
-.mean-marker { stroke: var(--teal); stroke-width: 1.6; stroke-dasharray: 4 3; }
-.release-marker { stroke: var(--blue-ink); stroke-width: 1.6; }
-.mean-point { fill: var(--teal); stroke: var(--white); stroke-width: 1.5; }
-.release-point { fill: var(--blue-ink); stroke: var(--white); stroke-width: 1.5; }
-.axis-labels {
-  position: relative;
-  height: 1.2rem;
-  color: var(--muted);
-  font-size: 0.73rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.axis-labels span { position: absolute; transform: translateX(-50%); }
-.axis-labels span:nth-child(1) { left: 2.5%; }
-.axis-labels span:nth-child(2) { left: 34.167%; }
-.axis-labels span:nth-child(3) { left: 50%; }
-.axis-labels span:nth-child(4) { left: 65.833%; }
-.axis-labels span:nth-child(5) { left: 97.5%; }
-
-.demo-readouts { display: grid; grid-template-columns: 1fr 1.35fr; gap: 0.55rem; margin-block-start: 0.65rem; }
-.demo-readouts > div {
-  min-width: 0;
-  padding: 0.36rem 0.6rem;
-  border-inline-start: 3px solid currentColor;
-  border-radius: 0 0.3rem 0.3rem 0;
-}
-
-.mean-readout { color: var(--teal); background: #EFF7F4; }
-.release-readout { color: var(--blue-ink); background: #EEF2FD; }
-.demo-readouts dt { color: var(--ink); font-size: 0.76rem; font-weight: 580; }
-.demo-readouts dd { font-size: 1.18rem; font-variant-numeric: tabular-nums; font-weight: 750; line-height: 1.3; }
-.release-location { color: var(--muted); font-size: 0.74rem; font-weight: 550; }
-.release-location:not(:empty) { display: block; }
-
-.demo-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.65rem 1rem; margin-block-start: 0.88rem; }
-.privacy-range { display: grid; min-width: 0; }
-.privacy-range label { font-size: 0.89rem; font-weight: 685; }
-
-.privacy-range input {
-  width: 100%;
-  height: 2.75rem;
-  margin: -0.18rem 0 -0.45rem;
-  accent-color: var(--teal);
-  cursor: pointer;
-}
-
-.range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.74rem; }
-.estimate-button { background: #EAF0FF; border-color: #D4DFFA; color: var(--blue-ink); font-size: 0.82rem; }
-.estimate-button:hover { background: #DDE7FF; border-color: var(--blue); }
-
 summary {
   display: flex;
   align-items: center;
@@ -466,27 +377,6 @@ details[data-closing] > summary::before { transform: rotate(-45deg); }
 summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 summary:active { color: var(--teal-dark); }
 .disclosure-body { display: flow-root; }
-.demo-details { margin-block-start: 0.78rem; border-block-start: 1px solid var(--line); }
-.demo-details > summary { margin-block-end: -0.35rem; }
-.demo-explanation { padding-block: 0.5rem 0.2rem; color: var(--muted); font-size: 0.9rem; }
-.demo-explanation p + p, .math-copy p + p { margin-block-start: 0.7rem; }
-
-.datasets { display: grid; gap: 0.55rem; margin-block: 0.85rem; }
-.datasets > div { display: grid; grid-template-columns: minmax(8.2rem, auto) 1fr; align-items: center; gap: 0.2rem 0.6rem; }
-.datasets strong { color: var(--ink); font-size: 0.8rem; }
-.dataset-values { display: flex; flex-wrap: wrap; gap: 0.22rem; }
-.dataset-values span { display: inline-grid; place-items: center; min-width: 2rem; padding: 0.15rem; border-radius: 0.23rem; background: var(--teal-wash); color: var(--teal-dark); font-size: 0.7rem; font-variant-numeric: tabular-nums; }
-.dataset-values mark { display: inline-grid; place-items: center; min-width: 2rem; padding: 0.15rem; border: 1px solid #D6A34A; border-radius: 0.23rem; background: #F7E7CB; color: #634518; font-size: 0.7rem; font-variant-numeric: tabular-nums; font-weight: 730; }
-
-.comparison-key { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin-block: 0.3rem; font-size: 0.77rem; }
-.comparison-key span { display: inline-flex; align-items: center; gap: 0.35rem; }
-.comparison-key span::before { width: 1rem; border-block-start: 2px solid var(--blue); content: ""; }
-.comparison-key span + span::before { border-block-start: 2px dashed var(--teal); }
-#comparison-means { margin-block: 0.45rem 0.75rem; color: var(--ink); font-size: 0.82rem; }
-.math-details { margin-block-start: 0.32rem; }
-.math-copy { padding: 0.2rem 0.2rem 0.65rem 0.9rem; border-inline-start: 2px solid #C9DEDA; }
-#privacy-parameters { color: var(--ink); font-weight: 680; }
-
 .interests {
   grid-area: interests;
   align-self: start;
@@ -711,7 +601,6 @@ summary:active { color: var(--teal-dark); }
   .intro { column-gap: 1.8rem; }
   .intro-actions { gap: 0.45rem; }
   .intro-actions .button { padding-inline: 0.55rem; }
-  .demo-controls { grid-template-columns: minmax(0, 1fr); }
   .estimate-button { justify-self: start; }
 }
 
@@ -726,7 +615,6 @@ summary:active { color: var(--teal-dark); }
   .intro-actions { margin-block-start: 1rem; }
   .conference { margin-block-start: 1.15rem; padding-block: 0.85rem 0.5rem; }
   .conference h2 br { display: none; }
-  .demo-controls { grid-template-columns: minmax(0, 1fr) auto; }
   .interests { padding-block: 0.65rem; }
   .featured, .about-grid, .connect-inner { grid-template-columns: minmax(0, 1fr); }
   .method-figure { border-inline-start: 0; border-block-start: 1px solid #CFE0DB; border-radius: 0 0 0.52rem 0.52rem; }
@@ -741,13 +629,8 @@ summary:active { color: var(--teal-dark); }
   .nav-links { gap: clamp(0.5rem, 2.5vw, 1rem); }
   .nav-links a { font-size: 0.85rem; }
   .header-github { padding-inline: 0.35rem; }
-  .demo-heading { column-gap: 0.35rem; }
-  .demo-label { font-size: 0.84rem; }
-  .demo-controls { grid-template-columns: minmax(0, 1fr); }
-  .privacy-demo h2 br { display: none; }
   .selected-grid { grid-template-columns: minmax(0, 1fr); }
   .project-visual { height: 3.35rem; }
-  .datasets > div { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 28rem) {

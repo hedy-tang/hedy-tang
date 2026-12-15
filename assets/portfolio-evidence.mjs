@@ -42,7 +42,6 @@ export const evidence = {
   stanford: source("Stanford High School Quantum Computing Course", "https://qc.stanford.edu/initiatives/high-school-course/", "High school course", null, null, "Course context without a usable participant denominator."),
   quickstart: source("Chicago Quantum Exchange Quantum Quickstart", "https://chicagoquantum.org/education-and-training/quantum-quickstart", "Quantum science program listed by Chicago Quantum Exchange", null, null, "Program context without a comparable count."),
   bounds: source("Fréchet bounds for two events", "https://causality.cs.ucla.edu/blog/index.php/category/identification/", "Any two events measured on the same population", null, null, "With only their two marginal prevalences, the overlap is bounded by max(0, a + b − N) and min(a, b)."),
-  dp: source("NIST guidelines for differential privacy", "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-226.pdf", "Formal privacy guidance", 2025, null, "The separate synthetic-data example illustrates a different privacy model."),
 };
 
 export const coverage = [
